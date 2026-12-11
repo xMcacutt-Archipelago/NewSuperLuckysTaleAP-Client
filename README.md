@@ -7,7 +7,7 @@
 4. Close the game
 5. Go to BepinEx/config and open `BepinEx.cfg` in a text editor
 6. Change HideManagerGameObject to true
-7. Download the [latest release of this mod](https://github.com/xMcacutt-Archipelago/NSLTAP-Client/releases)
+7. Download the [latest release of this mod](https://github.com/xMcacutt-Archipelago/NewSuperLuckysTaleAP-Client/releases)
 8. Extract the release into the `bepinex/plugins` folder in your game folder and launch the game.
 
 ## Connection Guide
