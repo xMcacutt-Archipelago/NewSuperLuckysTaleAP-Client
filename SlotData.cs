@@ -15,9 +15,9 @@ public class SlotData
     
     public SlotData(Dictionary<string, object> slotDict)
     {
-        foreach (var x in slotDict) PluginMain.logger.LogInfo($"{x.Key} {x.Value}");
+        //foreach (var x in slotDict) PluginMain.logger.LogInfo($"{x.Key} {x.Value}");
         ModVersion = (string)slotDict["ModVersion"];
-        if (ModVersion != PluginMain.Version)
+        if (ModVersion != PluginMain.WorldVersion)
             throw new Exception($"Mod version mismatch | apworld-{ModVersion} | mod-{PluginMain.Version} |");
         DeathLink = (long)slotDict["DeathLink"] == 1;
         if (DeathLink)

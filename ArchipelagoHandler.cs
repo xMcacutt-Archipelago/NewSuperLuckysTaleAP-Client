@@ -153,9 +153,8 @@ public class ArchipelagoHandler : MonoBehaviour
         else
         {
             var failure = (LoginFailure)result;
-            var errorMessage = $"Failed to connect to {Server} with {Slot}.";
-            errorMessage += failure.Errors.Aggregate(errorMessage, (current, error) => current + $"\n    {error}");
-            errorMessage += failure.ErrorCodes.Aggregate(errorMessage, (current, error) => current + $"\n    {error}");
+            var errorMessage = $"Failed to connect to {Server} with {Slot}.\n" +
+            string.Join("\n", failure.Errors.Concat(failure.ErrorCodes.Select(c => c.ToString())).ToArray());
             connectionSucceeded = false;
             connectionFinished = true;
             OnConnectionFailed?.Invoke(errorMessage);

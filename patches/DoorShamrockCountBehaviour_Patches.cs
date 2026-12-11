@@ -15,7 +15,6 @@ public class DoorShamrockCountBehaviour_Patches
         if (__instance._progressText == null)
             return false;
         var worldMapManager = TypeRegistry.Resolve<IWorldMapManager>();
-        PluginMain.logger.LogWarning("reg id => " + (worldMapManager == null ? "null" : worldMapManager.GetCurrentRegionId()));
         var requiredShamrocks = worldMapManager == null ? 0 : Levels.GetRequiredShamrocks(worldMapManager.GetCurrentRegionId());
         var shamrocksCollected = SaveDataHandler.Data.Clovers;
         var num = requiredShamrocks - shamrocksCollected;

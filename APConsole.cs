@@ -93,8 +93,8 @@ public class APConsole : MonoBehaviour
         if (_instance != null)
             return;
         var fonts = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
-        foreach(var font in fonts)
-            PluginMain.logger.LogInfo(font.name);
+        //foreach(var font in fonts)
+            //PluginMain.logger.LogInfo(font.name);
         _font = Resources.FindObjectsOfTypeAll<TMP_FontAsset>().FirstOrDefault(x => x.name == FontName);
         var consoleObject = new GameObject("ArchipelagoConsoleUI");
         DontDestroyOnLoad(consoleObject);

@@ -22,7 +22,7 @@ public class DoorInfo_Patches
 		    if (worldMapManager == null)
 			    return true;
 		    var hub = Levels.GetHubData(worldMapManager.GetCurrentLevelId())?.Hub ?? (Hub)(-1);
-		    PluginMain.logger.LogWarning("LevelId: " + worldMapManager.GetCurrentLevelId());
+		    // PluginMain.logger.LogWarning("LevelId: " + worldMapManager.GetCurrentLevelId());
 		    if (hub == Hub.Foxington)
 		    {
 			    __instance.gameObject.SetActive(CanGoFoxingtonHole(levelInfo)); 

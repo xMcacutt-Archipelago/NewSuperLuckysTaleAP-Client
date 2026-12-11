@@ -91,7 +91,8 @@
     </Target>
 
     <ItemGroup>
-        <ExtraDependencies Include="$(NuGetPackageRoot)archipelago.multiclient.net\6.7.1\lib\net35\websocket-sharp.dll" />
+        <ExtraDependencies Include="$(ProjectDir)\libs\websocket-sharp.dll" />
+        <ExtraDependencies Include="$(ProjectDir)\libs\c-wspp.dll" />
         <ExtraDependencies Include="$(ProjectDir)DETAILED AI DISCLOSURE.md"/>
         <ExtraDependencies Include="$(ProjectDir)LICENSE.md"/>
         <ExtraDependencies Include="$(ProjectDir)THIRD PARTY NOTICES.md"/>

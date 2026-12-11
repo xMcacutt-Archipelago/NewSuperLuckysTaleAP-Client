@@ -12,6 +12,7 @@ namespace NewSuperLuckysTale_APClient.patches;
 public class UILoadLevelOnClick_Patches
 {
     private static bool connecting => !ArchipelagoHandler.Instance.connectionFinished;
+    private static UILoadLevelOnClick _instance;
     
     // Allows all hubs to be accessible from start
     [HarmonyPatch(nameof(UILoadLevelOnClick.UpdateUnlockStatus))]
@@ -54,12 +55,10 @@ public class UILoadLevelOnClick_Patches
                 APConsole.Instance.Log("Please enter the connection info in BepinEx/config/nslt_archipelago.cfg");
                 APConsole.Instance.Log("You can retry without reloading the game once saved!");
             }
-            ArchipelagoHandler.Instance.OnConnected += (seed, slotData) =>
-            {
-                SaveDataHandler.Load();
-                __instance.OnClick();
-            };
-            ArchipelagoHandler.Instance.OnConnectionFailed += (errorMessage) => APConsole.Instance.Log(errorMessage);
+
+            _instance = __instance;
+            ArchipelagoHandler.Instance.OnConnected += OnConnected;
+            ArchipelagoHandler.Instance.OnConnectionFailed += OnConnectionFailed;
             ArchipelagoHandler.Instance.CreateSession(server, slot, password);
             APConsole.Instance.Log("Connecting...");
             try
@@ -83,10 +82,24 @@ public class UILoadLevelOnClick_Patches
         GameConfiguration.Instance.LoadStorage();
         BlackboardHelper.SetDefaults();
         var levelName = SuperLuckyRecordManager.Instance.ProfileStats.LastVisitedHub.GetValue();
-        PluginMain.logger.LogWarning($"Last Saved Hub: {levelName}");
+        // PluginMain.logger.LogWarning($"Last Saved Hub: {levelName}");
         __instance._useSavedHub = true;
         __instance._levelName = string.IsNullOrEmpty(levelName) ? "Chapter01_Hub_Skyworld" : levelName;
         __instance.OnConfirm();
         return false;
     }
+
+    private static void OnConnectionFailed(string errorMessage)
+    {
+        ArchipelagoHandler.Instance.OnConnectionFailed -= OnConnectionFailed;
+        APConsole.Instance.Log(errorMessage);
+    }
+
+    private static void OnConnected(string seed, string slotData)
+    {
+        ArchipelagoHandler.Instance.OnConnected -= OnConnected;
+        SaveDataHandler.Load();
+        _instance.OnClick();
+    }
+
 }
