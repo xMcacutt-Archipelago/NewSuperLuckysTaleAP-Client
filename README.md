@@ -1,0 +1,115 @@
+# New Super Lucky's Tale - AP Client
+
+## Install Guide
+1. Download [BepinEx](https://github.com/BepInEx/BepInEx/releases) 5.4 for x64 architecture
+2. Extract all files into your `New Super Luckys Tale` directory (next to the executable)
+3. Launch the game
+4. Close the game
+5. Go to BepinEx/config and open `BepinEx.cfg` in a text editor
+6. Change HideManagerGameObject to true
+7. Download the [latest release of this mod](https://github.com/xMcacutt-Archipelago/NSLTAP-Client/releases)
+8. Extract the release into the `bepinex/plugins` folder in your game folder and launch the game.
+
+## Connection Guide
+1. Go to `BepinEx/config` and open `nslt_archipelago.cfg` in a text editor
+2. Configure your settings (including connection info)
+3. When your connection info is entered, press Start Game on the main menu.
+4. The mod will reload the config when you press the button without needing to restart the game.
+
+## Update Notation
+For all implementations, I use a modified semantic versioning system so you know when you need to update.
+Updates are listed as `X.Y.Z`. 
+
+When `X` changes, there is a full rewrite
+
+When `Y` changes, the apworld has been changed in a way that breaks the client so you should avoid updating until after 
+you have finished any existing multiworlds
+
+When `Z` changes, the change is a bugfix or additional functionality on the client (or sometimes apworld) which is non-breaking.
+You can safely update.
+
+## Troubleshooting
+NOTE THAT THIS GAME LOGS A LOT OF GARBAGE INCLUDING MANY ERRORS THAT ARE
+VANILLA BUGS AND NOT RELATED TO MODDING.
+
+#### If you are comfortable reading the logs:
+1. Go to `BepinEx/config` and open `BepinEx.cfg` in a text editor
+2. Enable Console.Logging
+3. Relaunch the game
+4. Do the thing that caused a bug
+5. Look at the console window.
+
+#### Otherwise:
+1. Do the thing that caused a bug.
+2. CLOSE THE GAME AND DO NOT RELAUNCH!!!
+3. Go to `C:\Users\YOUR_USER\AppData\LocalLow\Playful Studios`
+4. Send your output_log.txt file
+
+If you are not using Windows, you'll have to figure out where the log is for yourself
+
+## Saves
+If something bricks your playthrough, the easiest way to reset is to delete your save.
+You may have to do some things again. 
+Your saves are located in the `New Super Luckys Tale` directory under `nslt_data/SavesDir/STEAM_ID/Archipelago`
+
+They are kept separate from your vanilla save in the Archipelago directory. 
+There are two files that make up an Archipelago save. 
+1. `SEED_SLOT.json`
+2. `SEED_SLOT`
+
+The file with no extension is the game's save data (what you've done in the game)
+The json file is the Archipelago save data (what you've been sent)
+
+If you're having an issue with receiving items, you can delete just the json file.
+
+If you're having an issue with game progression, you can delete just the extensionless file.
+
+## Implementation Details
+
+THIS SECTION IS SUBJECT TO CHANGE WITH FUTURE RELEASES
+
+### Progression & Goals
+There is currently only one goal, Defeat Jinx.
+To do this, you'll need to open the Jinx door by finding Clovers throughout the multiworld.
+The number of Clovers required to open each boss door can be changed in the yaml.
+
+All hub worlds are accessible from the start of the game along with one core level.
+Universal Tracker is recommended so you can see which levels are available at any time.
+
+Optionally, you can require bosses to ensure that you must beat each boss before the Jinx door will open.
+
+### Items
+Each level is blocked by a door. To unlock the door, you'll need the `unlock item` for that level.
+Scattered throughout the multiworld, you'll also find the aforementioned Clovers used to unlock boss doors, as well as 
+health, extra lives, and optionally medals (more on those later).
+
+Additionally, each hub contains some `Fox Holes` leading to smaller puzzle levels.
+The `Fox Holes` for a given hub can be unlocked by receiving their `unlock item`.
+
+### Locations
+Each core level contains four `Clover pages`. Collecting each of the `LUCKY`, `Hidden`, `Level`, and `Coin` pages will send a check.
+Additionally, each `letter` collected for the `LUCKY page` will send its own check.
+
+The puzzle levels and bosses also each have a check for their completion.
+
+### Foxington
+In your options, you can include `Foxington` which opens up the hub from the start.
+You can't go into any of CH1P's platforming levels until you receive the `CH1P - Fox Holes` and
+you can't go into any of Anna Lyd's marble levels until you receive the `Lyd - Fox Holes`. 
+
+The three boss fights in `Foxington` are unlocked via `Medals`. When including `Foxington`, you also specify a number of 
+`Medals` needed per boss to unlock that boss `Fox Hole` in `Foxington`.
+
+## Roadmap
+
+### 1.2.0 
+- Shopsanity
+- Cosmetic unlocks
+- Diamondsanity
+
+### 1.3.0
+- Move randomisation
+- Level Rando
+
+### 1.4.0
+- More sanities
