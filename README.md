@@ -50,15 +50,16 @@ If you are not using Windows, you'll have to figure out where the log is for you
 ## Saves
 If something bricks your playthrough, the easiest way to reset is to delete your save.
 You may have to do some things again. 
-Your saves are located in the `New Super Luckys Tale` directory under `nslt_data/SavesDir/STEAM_ID/Archipelago`
+Your saves are located in the `New Super Luckys Tale` directory next to your vanilla save in a folder called Archipelago.
 
-They are kept separate from your vanilla save in the Archipelago directory. 
 There are two files that make up an Archipelago save. 
 1. `SEED_SLOT.json`
 2. `SEED_SLOT`
 
-The file with no extension is the game's save data (what you've done in the game)
-The json file is the Archipelago save data (what you've been sent)
+- The file with no extension is the game's save data (what you've done in the game)
+- The json file is the Archipelago save data (what you've been sent)
+For compatibility with other distributors, the steam path is not used for the json file, 
+and instead they sit in the Archipelago folder in SavesDir
 
 If you're having an issue with receiving items, you can delete just the json file.
 

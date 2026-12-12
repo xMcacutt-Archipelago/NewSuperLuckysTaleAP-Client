@@ -25,8 +25,6 @@ public class SaveDataHandler
         get
         {
             var text = Path.Combine(Application.dataPath, "SavesDir");
-            if (SteamManager.Initialized)
-                text = Path.Combine(text, Steamworks.SteamUser.GetSteamID().ToString());
             return Path.Combine(
                 text,
                 $"Archipelago/{ArchipelagoHandler.Instance.Seed}_{ArchipelagoHandler.Instance.Slot}.json"

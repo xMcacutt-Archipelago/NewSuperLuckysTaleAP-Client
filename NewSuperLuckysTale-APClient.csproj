@@ -34,9 +34,6 @@
         <Reference Include="Assembly-CSharp-firstpass">
             <HintPath>$(GAME_MANAGED_PATH)\Assembly-CSharp-firstpass.dll</HintPath>
         </Reference>
-        <Reference Include="Steamworks">
-            <HintPath>$(GAME_MANAGED_PATH)\com.rlabrecque.steamworks.net.dll</HintPath>
-        </Reference>
         <Reference Include="UnityEngine">
             <HintPath>$(GAME_MANAGED_PATH)\UnityEngine.dll</HintPath>
         </Reference>

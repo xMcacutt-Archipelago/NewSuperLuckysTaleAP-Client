@@ -14,7 +14,7 @@ namespace NewSuperLuckysTale_APClient
     {
         public const string GameName = TemplatePluginInfo.GAME_NAME;
         public const string WorldVersion = "1.0.0";
-        public const string Version = "1.0.1";
+        public const string Version = "1.0.2";
         public static ConfigEntry<string> Server = null!;
         public static ConfigEntry<string> Slot = null!;
         public static ConfigEntry<string> Password = null!;
