@@ -18,7 +18,7 @@ public class ItemWrapper(int index, ItemInfo info)
 
 public enum NSLTItem
 {
-    Clover = 0x1,
+    Page = 0x1,
     Medal = 0x2,
     Health = 0x301,
     ExtraLife = 0x302,
@@ -85,7 +85,7 @@ public class ItemHandler : MonoBehaviour
         
         switch (item.ItemId)
         {
-            case (int)NSLTItem.Clover:
+            case (int)NSLTItem.Page:
                 SaveDataHandler.Data.Clovers++;
                 UiShamrockDisplay.Instance?.UpdateText();
                 UpdateDoors();

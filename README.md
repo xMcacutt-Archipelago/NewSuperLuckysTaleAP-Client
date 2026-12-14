@@ -73,8 +73,8 @@ THIS SECTION IS SUBJECT TO CHANGE WITH FUTURE RELEASES
 
 ### Progression & Goals
 There is currently only one goal, Defeat Jinx.
-To do this, you'll need to open the Jinx door by finding Clovers throughout the multiworld.
-The number of Clovers required to open each boss door can be changed in the yaml.
+To do this, you'll need to open the Jinx door by finding Pages throughout the multiworld.
+The number of Pages required to open each boss door can be changed in the yaml.
 
 All hub worlds are accessible from the start of the game along with one core level.
 Universal Tracker is recommended so you can see which levels are available at any time.
@@ -83,7 +83,7 @@ Optionally, you can require bosses to ensure that you must beat each boss before
 
 ### Items
 Each level is blocked by a door. To unlock the door, you'll need the `unlock item` for that level.
-Scattered throughout the multiworld, you'll also find the aforementioned Clovers used to unlock boss doors, as well as 
+Scattered throughout the multiworld, you'll also find the aforementioned Pages used to unlock boss doors, as well as 
 health, extra lives, and optionally medals (more on those later).
 
 Additionally, each hub contains some `Fox Holes` leading to smaller puzzle levels.
