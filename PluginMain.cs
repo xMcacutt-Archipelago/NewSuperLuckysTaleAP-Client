@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -14,7 +15,8 @@ namespace NewSuperLuckysTale_APClient
     {
         public const string GameName = TemplatePluginInfo.GAME_NAME;
         public const string WorldVersion = "1.0.0";
-        public const string Version = "1.0.2";
+        public const string Version = "1.0.3";
+        public static string ModPath = null!;
         public static ConfigEntry<string> Server = null!;
         public static ConfigEntry<string> Slot = null!;
         public static ConfigEntry<string> Password = null!;
@@ -33,6 +35,8 @@ namespace NewSuperLuckysTale_APClient
 
         void Awake()
         {
+            ModPath = Path.GetDirectoryName(Info.Location)!;
+            NewSuperLuckysTale_APClient.Logger.Init();
             Application.runInBackground = true;
             logger = Logger;
             _harmony.PatchAll();
@@ -41,12 +45,6 @@ namespace NewSuperLuckysTale_APClient
             DontDestroyOnLoad(gameObject);
             _config = Config;
             BindConfig();
-            
-            logger.LogError("Plugin Loaded");
-            SceneManager.sceneLoaded += (scene, mode) =>
-            {
-                HubIntroRemover.RemoveIntro(scene.name);
-            };
         }
 
         void BindConfig()

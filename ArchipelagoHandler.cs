@@ -89,8 +89,19 @@ public class ArchipelagoHandler : MonoBehaviour
         _shouldDisconnect = false;
         connectionSucceeded = false;
         connectionFinished = false;
-        try { _session = ArchipelagoSessionFactory.CreateSession(Server); }
-        catch (Exception) { return false; }
+        try
+        {
+            _session = ArchipelagoSessionFactory.CreateSession(Server);
+        }
+        catch (Exception e)
+        {
+            connectionFinished = true;
+            connectionSucceeded = false;
+            APConsole.Instance.Log("Error creating session, please check the logs");
+            Logger.LogError(e.Message);
+            Logger.LogError(e.StackTrace);
+            return false;
+        }
         _session.MessageLog.OnMessageReceived += OnMessageReceived;
         _session.Socket.ErrorReceived += OnError;
         _session.Socket.SocketClosed += OnSocketClosed;
@@ -127,9 +138,10 @@ public class ArchipelagoHandler : MonoBehaviour
 
         if (result == null)
         {
-            PluginMain.logger.LogError("Login result was null!");
+            Logger.LogError("Login result was null!");
             connectionFinished = true;
             connectionSucceeded = false;
+            OnConnectionFailed?.Invoke("Login result was null!");
             return;
         }
         
@@ -158,7 +170,7 @@ public class ArchipelagoHandler : MonoBehaviour
             connectionSucceeded = false;
             connectionFinished = true;
             OnConnectionFailed?.Invoke(errorMessage);
-            PluginMain.logger.LogError(errorMessage);
+            Logger.LogError(errorMessage);
         }
     }
 
@@ -185,14 +197,18 @@ public class ArchipelagoHandler : MonoBehaviour
 
     private void OnError(Exception exception, string message)
     {
-        Debug.LogWarning(exception);
-        APConsole.Instance.Log($"Socket Error: {message} - {exception.Message}");
+        Logger.LogWarning(exception.Message);
+        Logger.LogWarning(exception.StackTrace);
+        APConsole.Instance.Log($"Socket Error: {message} - {exception.GetBaseException().Message}");
         if (exception is SocketException)
             _shouldDisconnect = true;
     }
 
     private void OnSocketClosed(string reason)
-        => _shouldDisconnect = true;
+    {
+        APConsole.Instance.Log($"Connection closed by server: {(string.IsNullOrEmpty(reason) ? "no reason given" : reason)}");
+        _shouldDisconnect = true;
+    }
 
     private void ItemReceived(ReceivedItemsHelper helper)
     {
@@ -220,6 +236,8 @@ public class ArchipelagoHandler : MonoBehaviour
 
     public void CheckLocation(long id)
     {
+        //string trace = Environment.StackTrace;
+        //Logger.LogInfo($"Checking location {id} from {trace}");
         if (IsLocationChecked(id)) 
             return;
         lock (_locationsLock)
@@ -306,12 +324,17 @@ public class ArchipelagoHandler : MonoBehaviour
         if (deathLink.Source == Slot)
             return;
         isDyingToDeathLink = true;
-        APConsole.Instance.Log($"{deathLink.Source} {deathLink.Cause}");
-
-        var player = PlayerController.Instance;
-        if (player == null || player.IsDead) return;
-        player.Kill(DamageType.Bonked, DeathType.Damage);
-        isDyingToDeathLink = false;
+        try
+        {
+            APConsole.Instance.Log($"{deathLink.Source} {deathLink.Cause}");
+            var player = PlayerController.Instance;
+            if (player == null || player.IsDead) return;
+            player.Kill(DamageType.Bonked, DeathType.Damage);
+        }
+        finally
+        {
+            isDyingToDeathLink = false;
+        }
     }
     
     public void SendDeathLink()

@@ -222,7 +222,7 @@ public class Levels
       new("MushroomChallenge_A", Hub.Foxington, 4, 3, FoxingtonLevelType.CH1P, "FTON_Played_Mushroom_LevelComplete"),
       new("SinkingChallenge_A", Hub.Foxington, 5, 4, FoxingtonLevelType.CH1P, "FTON_Played_Sinking_LevelComplete"),
       new("MG_BurrowRun_04", Hub.Foxington, 6, 5, FoxingtonLevelType.CH1P, "FTON_Played_BurrowRun_LevelComplete"),
-      new("MG_Marble_E", Hub.Foxington, 7, 10, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_E_Complete"),
+      new("MG_Marble_E", Hub.Foxington, 7, 11, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_E_Complete"),
       new("MG_Marble_F", Hub.Foxington, 8, 12, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_F_Complete"),
       new("MG_Marble_G", Hub.Foxington, 9, 13, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_G_Complete"),
       new("MG_Marble_H", Hub.Foxington, 10, 14, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_H_Complete"),

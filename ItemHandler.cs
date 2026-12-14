@@ -127,7 +127,7 @@ public class ItemHandler : MonoBehaviour
                 UpdateDoors();
                 break;
             default:
-                PluginMain.logger.LogWarning($"Unknown item: {item.ItemId} ({item.ItemName})");
+                Logger.LogWarning($"Unknown item: {item.ItemId} ({item.ItemName})");
                 break;
         }
 

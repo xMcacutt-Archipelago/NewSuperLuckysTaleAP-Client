@@ -483,7 +483,7 @@ public class APConsole : MonoBehaviour
 
     public void Log(string text)
     {
-        PluginMain.logger?.LogInfo(text);
+        Logger.LogInfo(text);
         var colorized = Colorize(text);
         var entry = new LogEntry(text) { colorizedMessage = colorized };
 
@@ -509,6 +509,7 @@ public class APConsole : MonoBehaviour
 
     public void DebugLog(string text)
     {
+        Logger.LogInfo(text);
         if (!PluginMain.EnableDebugLogging.Value)
             return;
         Log(text);

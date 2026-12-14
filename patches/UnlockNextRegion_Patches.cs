@@ -12,6 +12,8 @@ public class UnlockNextRegion_Patches
     private static void UnlockRegion(SuperLuckyRecordManager.Region region)
     {
         var hub = Levels.regionToHub[region];
+        if (hub == Hub.SkyCastle)
+            return;
         var locId = 0x220 + (int)hub - 1;
         if (locId == 0x224) // Defeat Jinx
         {

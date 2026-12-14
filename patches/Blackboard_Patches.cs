@@ -12,11 +12,12 @@ public class Blackboard_Patches
     [HarmonyPostfix]
     public static void IsBoolTrue_Prefix(Blackboard __instance, ref bool __result, string key)
     {
-        //PluginMain.logger.LogWarning("KEY: " + key + " => " + __result);
+        //Logger.LogWarning("IsBTrue KEY: " + key + " => " + __result);
     }
 
     private static void HandleSetBool(string key, bool state)
     {
+        //Logger.LogWarning("SetBool KEY: " + key + " => " + state);
         if (state == false)
             return;
         var levelData = Levels.GetFoxingtonData(key);

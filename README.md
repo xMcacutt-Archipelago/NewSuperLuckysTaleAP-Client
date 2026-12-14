@@ -44,6 +44,8 @@ VANILLA BUGS AND NOT RELATED TO MODDING.
 2. CLOSE THE GAME AND DO NOT RELAUNCH!!!
 3. Go to `C:\Users\YOUR_USER\AppData\LocalLow\Playful Studios`
 4. Send your output_log.txt file
+5. Go to the plugin folder (where you extracted the plugin files)
+6. Send your aplog.txt file
 
 If you are not using Windows, you'll have to figure out where the log is for yourself
 
