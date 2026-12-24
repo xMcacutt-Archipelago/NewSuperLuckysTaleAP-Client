@@ -14,6 +14,10 @@ public class CustomSaveData
     public List<Hub> FoxHoleUnlocks = [];
     public List<NSLTItem> FoxingtonUnlocks = [];
     public List<Hub> BossesBeaten = [];
+    public bool CanDive = false;
+    public bool CanBurrow = false;
+    public bool CanDoubleJump = false;
+    public bool CanSpin = false;
 }
 
 public class SaveDataHandler
@@ -49,6 +53,10 @@ public class SaveDataHandler
         Data.FoxHoleUnlocks = tempData.FoxHoleUnlocks;
         Data.Medals = tempData.Medals;
         Data.BossesBeaten = tempData.BossesBeaten;
+        Data.CanBurrow = tempData.CanBurrow;
+        Data.CanDive = tempData.CanDive;
+        Data.CanDoubleJump = tempData.CanDoubleJump;
+        Data.CanSpin = tempData.CanSpin;
     }
     
     public static void Save()

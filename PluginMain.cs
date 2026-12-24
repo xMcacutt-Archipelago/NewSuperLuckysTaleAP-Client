@@ -1,12 +1,11 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using TemplatePlugin;
 using HarmonyLib;
+using NewSuperLuckysTale_APClient.ui;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace NewSuperLuckysTale_APClient
 {
@@ -14,8 +13,8 @@ namespace NewSuperLuckysTale_APClient
     public class PluginMain : BaseUnityPlugin
     {
         public const string GameName = TemplatePluginInfo.GAME_NAME;
-        public const string WorldVersion = "1.1.0";
-        public const string Version = "1.1.0";
+        public const string WorldVersion = "1.2.0";
+        public const string Version = "1.2.0";
         public static string ModPath = null!;
         public static ConfigEntry<string> Server = null!;
         public static ConfigEntry<string> Slot = null!;
@@ -32,6 +31,7 @@ namespace NewSuperLuckysTale_APClient
 
         private static ConfigFile _config = null!;
         public static ItemHandler ItemHandler = null!;
+        public static LevelOverlay LevelOverlay = null!;
 
         void Awake()
         {
@@ -40,8 +40,12 @@ namespace NewSuperLuckysTale_APClient
             Application.runInBackground = true;
             logger = Logger;
             _harmony.PatchAll();
-            gameObject.AddComponent<ArchipelagoHandler>();
-            ItemHandler = gameObject.AddComponent<ItemHandler>();
+            var ap = new GameObject("APClient");
+            ap.transform.SetParent(transform);
+            DontDestroyOnLoad(ap);
+            LevelOverlay = ap.AddComponent<LevelOverlay>();
+            ap.AddComponent<ArchipelagoHandler>();
+            ItemHandler = ap.AddComponent<ItemHandler>();
             DontDestroyOnLoad(gameObject);
             _config = Config;
             BindConfig();

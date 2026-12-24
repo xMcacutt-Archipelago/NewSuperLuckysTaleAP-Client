@@ -12,7 +12,7 @@ public class Blackboard_Patches
     [HarmonyPostfix]
     public static void IsBoolTrue_Prefix(Blackboard __instance, ref bool __result, string key)
     {
-        //Logger.LogWarning("IsBTrue KEY: " + key + " => " + __result);
+        Logger.LogWarning("IsBTrue KEY: " + key + " => " + __result);
     }
 
     private static void HandleSetBool(string key, bool state)

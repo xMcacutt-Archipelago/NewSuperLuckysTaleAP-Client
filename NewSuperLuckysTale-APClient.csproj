@@ -55,6 +55,12 @@
         <Reference Include="UnityEngine.AnimationModule">
             <HintPath>$(GAME_MANAGED_PATH)\UnityEngine.AnimationModule.dll</HintPath>
         </Reference>
+        <Reference Include="UnityEngine.PhysicsModule">
+            <HintPath>$(GAME_MANAGED_PATH)\UnityEngine.PhysicsModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.IMGUIModule">
+            <HintPath>$(GAME_MANAGED_PATH)\UnityEngine.IMGUIModule.dll</HintPath>
+        </Reference>
         <Publicize Include="$(GAME_ASSEMBLY_NAME)"/>
         <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
         <PackageReference Include="BepInEx.Core" Version="5.4.21"/>

@@ -21,9 +21,13 @@ public enum NSLTItem
     Page = 0x1,
     Medal = 0x2,
     Health = 0x301,
+    DoubleJump = 0x200,
+    Burrow = 0x201,
+    Dive = 0x202,
+    Spin = 0x203,
     ExtraLife = 0x302,
     ChipFoxHoles = 0x310,
-    LydFoxHoles = 0x311
+    LydFoxHoles = 0x311,
 }
 
 public class ItemHandler : MonoBehaviour
@@ -103,6 +107,18 @@ public class ItemHandler : MonoBehaviour
                 SaveDataHandler.Data.FoxHoleUnlocks.Add((Hub)(item.ItemId - 0x151));
                 UpdateDoors();
                 break;
+            case (int)NSLTItem.DoubleJump:
+                SaveDataHandler.Data.CanDoubleJump = true;
+                break;
+            case (int)NSLTItem.Burrow:
+                SaveDataHandler.Data.CanBurrow = true;
+                break;
+            case (int)NSLTItem.Dive:
+                SaveDataHandler.Data.CanDive = true;
+                break;
+            case (int)NSLTItem.Spin:
+                SaveDataHandler.Data.CanSpin = true;
+                break;
             case (int)NSLTItem.Health:
                 AddHealth(1);
                 break;
@@ -131,6 +147,7 @@ public class ItemHandler : MonoBehaviour
                 break;
         }
 
+        PluginMain.LevelOverlay.Rebuild();
         SaveDataHandler.Data.ItemIndex++;
         SaveDataHandler.Save();
     }

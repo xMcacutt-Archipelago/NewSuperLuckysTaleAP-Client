@@ -22,3 +22,4 @@ Claude Sonnet5.5 used to
 3. Work out potential causes of the game still pausing on focus loss after setting runInBackground to true.
 4. Find the cause of issues with ILRepack causing bounce packets to fail processing (#) (csproj)
 5. Find an inverted condition that was breaking deathlink... and a weird problem with double death that was breaking deathlink
+6. Figuring out some of the styling weirdness required for the IMGUI module to work over in LevelOverlay.cs (#)

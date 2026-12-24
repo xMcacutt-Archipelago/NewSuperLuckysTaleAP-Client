@@ -1,13 +1,13 @@
 # New Super Lucky's Tale - AP Client
 
 ## Install Guide
-1. Download [BepinEx](https://github.com/BepInEx/BepInEx/releases) 5.4 for x64 architecture
+1. Download [BepinEx](https://Github.com/BepInEx/BepInEx/releases) 5.4 for x64 architecture
 2. Extract all files into your `New Super Luckys Tale` directory (next to the executable)
 3. Launch the game
 4. Close the game
 5. Go to BepinEx/config and open `BepinEx.cfg` in a text editor
 6. Change HideManagerGameObject to true
-7. Download the [latest release of this mod](https://github.com/xMcacutt-Archipelago/NewSuperLuckysTaleAP-Client/releases)
+7. Download the [latest release of this mod](https://Github.com/xMcacutt-Archipelago/NewSuperLuckysTaleAP-Client/releases)
 8. Extract the release into the `bepinex/plugins` folder in your game folder and launch the game.
 
 ## Connection Guide
@@ -89,11 +89,28 @@ health, extra lives, and optionally medals (more on those later).
 Additionally, each hub contains some `Fox Holes` leading to smaller puzzle levels.
 The `Fox Holes` for a given hub can be unlocked by receiving their `unlock item`.
 
+#### Move Randomization
+As of 1.2.0, courtesy of Chibi_cal working through the logic for each location, you may now optionally start without the
+ability to double jump, tail swipe, dive, or burrow.
+- You must have either dive or burrow to access Fox Holes.
+- You must have dive to activate buttons.
+- You must have tail swipe to activate switches.
+Any issues regarding the logic should be reported to me (Matt) through a Github issue OR the discord thread.
+
 ### Locations
 Each core level contains four `Clover pages`. Collecting each of the `LUCKY`, `Hidden`, `Level`, and `Coin` pages will send a check.
 Additionally, each `letter` collected for the `LUCKY page` will send its own check.
 
 The puzzle levels and bosses also each have a check for their completion.
+
+As of 1.2.0, all tickets in Carnival Court are also valid locations. These are:
+- High Striker
+- Bumper Cars
+- Fortune Teller
+- Target Practice
+- Whack-A-Mole
+- Arena Fight
+- Chicken Race
 
 ### Foxington
 In your options, you can include `Foxington` which opens up the hub from the start.
@@ -103,16 +120,17 @@ you can't go into any of Anna Lyd's marble levels until you receive the `Lyd - F
 The three boss fights in `Foxington` are unlocked via `Medals`. When including `Foxington`, you also specify a number of 
 `Medals` needed per boss to unlock that boss `Fox Hole` in `Foxington`.
 
-## Roadmap
+### Level Warping
+As of 1.2.0, you can now warp to levels using the level warp UI. This can be toggled with `F6`.
+Navigate through the menu with `I` to go up, and `O` to go down. You can select a level with `P` to warp to it.
+Only levels you have unlocked will be available in this menu.
 
-### 1.2.0 
+Along with this update, most cutscenes should be removed from the start of levels. If you encounter any bugs related to this, report them in the discord thread OR as a Github issue.
+
+## Future Plans
+
 - Shopsanity
 - Cosmetic unlocks
 - Diamondsanity
-
-### 1.3.0
-- Move randomisation
+- Lifesanity
 - Level Rando
-
-### 1.4.0
-- More sanities

@@ -42,8 +42,8 @@ public class APConsole : MonoBehaviour
     private const float SlideInOffset = -50f;
     private const float FadeUpOffset = 20f;
 
-    private const float PaddingX = 25f;
-    private const float PaddingY = 25f;
+    private const float PaddingX = 8f;
+    private const float PaddingY = 8f;
 
     private const float MessageSpacing = 2f;
 
@@ -107,6 +107,7 @@ public class APConsole : MonoBehaviour
 
         _instance.Log($"Welcome to {PluginMain.GameName} Archipelago!");
         _instance.Log($"by xMcacutt");
+        _instance.Log($"logic with help from Chibi_cal");
         _instance.Log($"Press {LogToggleKey} to Toggle log & {HistoryToggleKey} to toggle history");
         _instance.DebugLog("Colour Test");
         foreach (var word in KeywordColors.Keys) _instance.DebugLog(word);

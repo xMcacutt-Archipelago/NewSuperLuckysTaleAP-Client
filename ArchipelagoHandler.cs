@@ -260,6 +260,7 @@ public class ArchipelagoHandler : MonoBehaviour
                 {
                     var locationId = _locationsToCheck.Dequeue();
                     _session?.Locations.CompleteLocationChecks(locationId);
+                    PluginMain.LevelOverlay.Rebuild();
                 }
             }
             if (_queueBreak)
@@ -268,7 +269,7 @@ public class ArchipelagoHandler : MonoBehaviour
         }
     }
 
-    private bool IsLocationChecked(long id)
+    public bool IsLocationChecked(long id)
     {
         return _session?.Locations.AllLocationsChecked.Contains(id) ?? false;
     }

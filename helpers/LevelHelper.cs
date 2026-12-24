@@ -96,12 +96,13 @@ public class HubData(
 public class PuzzleData(string levelId, Hub hub, int levelLocationIndex) 
    : LevelDataBase(levelId, hub, levelLocationIndex);
 
-public class FoxingtonLevelData(string levelId, Hub hub, int levelLocationIndex, int hotDogIndex, FoxingtonLevelType levelType, string levelCompleteKey)
+public class FoxingtonLevelData(string levelId, Hub hub, int levelLocationIndex, int hotDogIndex, FoxingtonLevelType levelType, string levelCompleteKey, string levelName)
    : LevelDataBase(levelId, hub, levelLocationIndex)
 {
    public int HotDogIndex = hotDogIndex;
    public FoxingtonLevelType LevelType = levelType;
    public string LevelCompleteKey = levelCompleteKey;
+   public string LevelName = levelName;
 }
 
 public enum FoxingtonLevelType
@@ -215,22 +216,22 @@ public class Levels
 
    private static readonly List<FoxingtonLevelData> _foxingtonLevels =
    [
-      new("LadderChallenge", Hub.Foxington, 0, 6, FoxingtonLevelType.CH1P, "FTON_Played_Ladder_LevelComplete"),
-      new("GhostRunnerChallenge_A", Hub.Foxington, 1, 7, FoxingtonLevelType.CH1P, "FTON_Played_GhostRunner_LevelComplete"),
-      new("ConveyorBeltChallenge_A", Hub.Foxington, 2, 2, FoxingtonLevelType.CH1P, "FTON_Played_Conveyor_LevelComplete"),
-      new("burrowChallenge", Hub.Foxington, 3, 1, FoxingtonLevelType.CH1P, "FTON_Played_BurrowChallenge_LevelComplete"),
-      new("MushroomChallenge_A", Hub.Foxington, 4, 3, FoxingtonLevelType.CH1P, "FTON_Played_Mushroom_LevelComplete"),
-      new("SinkingChallenge_A", Hub.Foxington, 5, 4, FoxingtonLevelType.CH1P, "FTON_Played_Sinking_LevelComplete"),
-      new("MG_BurrowRun_04", Hub.Foxington, 6, 5, FoxingtonLevelType.CH1P, "FTON_Played_BurrowRun_LevelComplete"),
-      new("MG_Marble_E", Hub.Foxington, 7, 11, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_E_Complete"),
-      new("MG_Marble_F", Hub.Foxington, 8, 12, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_F_Complete"),
-      new("MG_Marble_G", Hub.Foxington, 9, 13, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_G_Complete"),
-      new("MG_Marble_H", Hub.Foxington, 10, 14, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_H_Complete"),
-      new("MG_Marble_I", Hub.Foxington, 11, 15, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_I_Complete"),
-      new("MG_Marble_J", Hub.Foxington, 12, 16, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_J_Complete"),
-      new("FTON_Combat_Remix_Tess", Hub.Foxington, 13, 8, FoxingtonLevelType.Warrior, "FTON_Played_Tess_LevelComplete"),
-      new("FTON_Combat_Remix_Butons", Hub.Foxington, 14, 9, FoxingtonLevelType.Warrior, "FTON_Played_Butons_LevelComplete"),
-      new("FTON_Arena", Hub.Foxington, 15, 10, FoxingtonLevelType.Warrior, "FTON_Played_Arena_LevelComplete"),
+      new("LadderChallenge", Hub.Foxington, 0, 6, FoxingtonLevelType.CH1P, "FTON_Played_Ladder_LevelComplete", "Step By Step"),
+      new("GhostRunnerChallenge_A", Hub.Foxington, 1, 7, FoxingtonLevelType.CH1P, "FTON_Played_GhostRunner_LevelComplete", "I Ain't Afraid"),
+      new("ConveyorBeltChallenge_A", Hub.Foxington, 2, 2, FoxingtonLevelType.CH1P, "FTON_Played_Conveyor_LevelComplete", "A Road to Nowhere"),
+      new("burrowChallenge", Hub.Foxington, 3, 1, FoxingtonLevelType.CH1P, "FTON_Played_BurrowChallenge_LevelComplete", "Under Pressure"),
+      new("MushroomChallenge_A", Hub.Foxington, 4, 3, FoxingtonLevelType.CH1P, "FTON_Played_Mushroom_LevelComplete", "Might as Well Jump"),
+      new("SinkingChallenge_A", Hub.Foxington, 5, 4, FoxingtonLevelType.CH1P, "FTON_Played_Sinking_LevelComplete", "Top That"),
+      new("MG_BurrowRun_04", Hub.Foxington, 6, 5, FoxingtonLevelType.CH1P, "FTON_Played_BurrowRun_LevelComplete", "Can You Dig It?"),
+      new("MG_Marble_E", Hub.Foxington, 7, 11, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_E_Complete", "You Roll Me Right Round"),
+      new("MG_Marble_F", Hub.Foxington, 8, 12, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_F_Complete", "I Love Fox and roll"),
+      new("MG_Marble_G", Hub.Foxington, 9, 13, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_G_Complete", "Head Over Heels"),
+      new("MG_Marble_H", Hub.Foxington, 10, 14, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_H_Complete", "Roll With It"),
+      new("MG_Marble_I", Hub.Foxington, 11, 15, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_I_Complete", "Roller of a Lonely Heart"),
+      new("MG_Marble_J", Hub.Foxington, 12, 16, FoxingtonLevelType.Lyd, "FTON_Puzzle_Marble_J_Complete", "Revenge of the Nerd"),
+      new("FTON_Combat_Remix_Tess", Hub.Foxington, 13, 8, FoxingtonLevelType.Warrior, "FTON_Played_Tess_LevelComplete", "Gotta Get Back In Time"),
+      new("FTON_Combat_Remix_Butons", Hub.Foxington, 14, 9, FoxingtonLevelType.Warrior, "FTON_Played_Butons_LevelComplete", "The Fluffle Shuffle"),
+      new("FTON_Arena", Hub.Foxington, 15, 10, FoxingtonLevelType.Warrior, "FTON_Played_Arena_LevelComplete", "Wrigglemania"),
    ];
    
    public static int GetRequiredShamrocks(string region) 
@@ -248,8 +249,8 @@ public class Levels
    public static LevelData? GetLevelData(LevelMeta meta) 
       => GetLevelData(meta.LevelInfo);
    
-   public static LevelData? GetLevelData(string sceneName) 
-      => _levels.FirstOrDefault(l => l.LevelId == sceneName);
+   public static LevelData? GetLevelData(string levelId) 
+      => _levels.FirstOrDefault(l => l.LevelId == levelId || l.LevelName == levelId);
    
    public static LevelData? GetLevelData(Hub hub, int levelIndex) 
       => _levels.FirstOrDefault(l => l.Hub == hub && l.LevelLocationIndex == levelIndex);
@@ -274,7 +275,7 @@ public class Levels
       var isHotDog = id.StartsWith("HotDog_");
       var isLevelComplete = id.StartsWith("FTON") && id.EndsWith("Complete");
       if (!isHotDog && !isLevelComplete)
-         return _foxingtonLevels.FirstOrDefault(f => f.LevelId == id);
+         return _foxingtonLevels.FirstOrDefault(f => f.LevelId == id || f.LevelName == id);
       if (isHotDog && int.TryParse(id.Substring(7), out var hotDogId))
          return _foxingtonLevels.FirstOrDefault(f => f.HotDogIndex == hotDogId);
       if (isLevelComplete)

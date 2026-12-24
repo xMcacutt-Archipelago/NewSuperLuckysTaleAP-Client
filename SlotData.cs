@@ -12,6 +12,7 @@ public class SlotData
     public int FoxingtonMedals;
     public int BossClovers;
     public bool RequireBosses;
+    public bool MoveRando;
     
     public SlotData(Dictionary<string, object> slotDict)
     {
@@ -26,5 +27,6 @@ public class SlotData
         RequireBosses = (long)slotDict["RequireBosses"] == 1;
         FoxingtonMedals = (int)(long)slotDict["FoxingtonMedals"];
         BossClovers = (int)(long)slotDict["BossClovers"];
+        MoveRando = (long)slotDict["MoveRando"] == 1;
     }
 }
