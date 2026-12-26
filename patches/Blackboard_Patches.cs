@@ -12,7 +12,7 @@ public class Blackboard_Patches
     [HarmonyPostfix]
     public static void IsBoolTrue_Prefix(Blackboard __instance, ref bool __result, string key)
     {
-        Logger.LogWarning("IsBTrue KEY: " + key + " => " + __result);
+        //Logger.LogWarning("IsBTrue KEY: " + key + " => " + __result);
     }
 
     private static void HandleSetBool(string key, bool state)
@@ -23,14 +23,8 @@ public class Blackboard_Patches
         var levelData = Levels.GetFoxingtonData(key);
         if (levelData == null)
             return;
-        var locId = 0x200 + levelData.LevelLocationIndex * 0x2;
-        if (key.StartsWith("HotDog"))
-            locId += 1;
-        if (locId == 0x21E)
-        {
-            SaveDataHandler.Data.BossesBeaten.Add(Hub.Foxington);
-            SaveDataHandler.Save();
-        }
+        // Hot Dogs
+        var locId = 0x200 + levelData.LevelLocationIndex * 0x2 + 0x1;
         ArchipelagoHandler.Instance.CheckLocation(locId);
     }
     

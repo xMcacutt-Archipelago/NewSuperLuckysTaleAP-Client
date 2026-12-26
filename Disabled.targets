@@ -1,0 +1,6 @@
+﻿<Project>
+    <Target Name="Build" DependsOnTargets="CleanPlugin">
+        <Message Importance="high" Text="$(MSBuildProjectName) is disabled, skipping project."/>
+    </Target>
+    <Target Name="Rebuild" DependsOnTargets="Build"/>
+</Project>

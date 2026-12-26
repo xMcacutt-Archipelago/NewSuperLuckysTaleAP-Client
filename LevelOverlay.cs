@@ -73,7 +73,7 @@ public class Levels
             [
                 Level("Egg Roll", "VV_EggRoll_D", (int)LevelUnlockItem.EggRoll),
                 Level("Piggy Peril", "2D_FogFactory", (int)LevelUnlockItem.PiggyPeril),
-                Level("Ripe Roller", "VV_RipeRollers", (int)LevelUnlockItem.RipeRoller),
+                Level("Ripe Rollers", "VV_RipeRollers", (int)LevelUnlockItem.RipeRoller),
                 Level("Pungent Paths", "VV_GarlicKing", (int)LevelUnlockItem.PungentPaths),
                 Level("Harvest Festival", "VV_FoggyBottomTrio", (int)LevelUnlockItem.HarvestFestival)
             ],
@@ -459,7 +459,7 @@ public class LevelOverlay : MonoBehaviour
             GUI.Box(new Rect(X, top, Width, height), GUIContent.none, _boxStyle);
             GUI.Label(new Rect(left, y, labelWidth, LineHeight), "Locations Checked", _labelStyle);
             y += LineHeight;
-            var baseOffset = 0x200 + foxingtonLevel.LevelLocationIndex;  
+            var baseOffset = 0x200 + foxingtonLevel.LevelLocationIndex * 0x2;  
             GUI.Label(new Rect(left, y, labelWidth, LineHeight), $"  {GetTextWithState("Medal", ArchipelagoHandler.Instance.IsLocationChecked(baseOffset + 0x0))}", _labelStyle);
             y += LineHeight;
             GUI.Label(new Rect(left, y, labelWidth, LineHeight), $"  {GetTextWithState("Hot Dog", ArchipelagoHandler.Instance.IsLocationChecked(baseOffset + 0x1))}", _labelStyle);

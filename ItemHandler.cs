@@ -109,15 +109,21 @@ public class ItemHandler : MonoBehaviour
                 break;
             case (int)NSLTItem.DoubleJump:
                 SaveDataHandler.Data.CanDoubleJump = true;
+                if (PlayerController.Instance != null)
+                    PlayerController.Instance.DoubleJumpEnabled = true;
                 break;
             case (int)NSLTItem.Burrow:
                 SaveDataHandler.Data.CanBurrow = true;
+                if (PlayerController.Instance != null && PlayerController.Instance._burrowMotor != null)
+                    PlayerController.Instance._burrowMotor._burrowEnabled = true;
                 break;
             case (int)NSLTItem.Dive:
                 SaveDataHandler.Data.CanDive = true;
                 break;
             case (int)NSLTItem.Spin:
                 SaveDataHandler.Data.CanSpin = true;
+                if (PlayerController.Instance != null)
+                    PlayerController.Instance.TailSwipeEnabled = true;
                 break;
             case (int)NSLTItem.Health:
                 AddHealth(1);

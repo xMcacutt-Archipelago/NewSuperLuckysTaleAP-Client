@@ -13,9 +13,9 @@ public class SharedTrigger_Patches
         { "HighStriker_TicketCollected", 0 },
         { "FortuneTeller_TicketCollected", 1 },
         { "Ticket_BumperCar_Collected", 2 },
-        { "Arena_TicketCollected", 3 },
-        { "ChickenRace_TicketCollected", 4 },
-        { "ShootingGallery_TicketCollected", 5 },
+        { "ChickenRace_TicketCollected", 3 },
+        { "ShootingGallery_TicketCollected", 4 },
+        { "Arena_TicketCollected", 5 },
         { "WhackAMole_TicketCollected", 6 },
     };
     

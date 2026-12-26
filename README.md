@@ -1,5 +1,7 @@
 # New Super Lucky's Tale - AP Client
 
+![Logo](logo.png)
+
 ## Install Guide
 1. Download [BepinEx](https://Github.com/BepInEx/BepInEx/releases) 5.4 for x64 architecture
 2. Extract all files into your `New Super Luckys Tale` directory (next to the executable)

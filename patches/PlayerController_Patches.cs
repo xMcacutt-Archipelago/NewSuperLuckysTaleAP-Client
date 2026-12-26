@@ -30,7 +30,7 @@ public class PlayerController_Patches
     [HarmonyPrefix]
     public static bool CanBeginBurrowDiving_Prefix(ref bool __result)
     {
-        if (SaveDataHandler.Data.CanBurrow)
+        if (SaveDataHandler.Data.CanDive)
             return true;
         __result = false;
         return false;

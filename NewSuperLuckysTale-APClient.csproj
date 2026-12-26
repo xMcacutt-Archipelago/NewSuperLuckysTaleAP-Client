@@ -1,5 +1,5 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+﻿<Project>
+    <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk"/>
     <PropertyGroup>
         <TargetFramework>net35</TargetFramework>
         <Nullable>enable</Nullable>
@@ -17,7 +17,9 @@
         <PLUGIN_NAME>$([System.Text.RegularExpressions.Regex]::Match($(EnvFileContent), $([System.String]::Format($(EnvPattern), 'PLUGIN_NAME'))).Groups[1].Value)</PLUGIN_NAME>
         <PLUGIN_GUID>$([System.Text.RegularExpressions.Regex]::Match($(EnvFileContent), $([System.String]::Format($(EnvPattern), 'PLUGIN_GUID'))).Groups[1].Value)</PLUGIN_GUID>
         <NESTED_DIRECTORY>$([System.Text.RegularExpressions.Regex]::Match($(EnvFileContent), $([System.String]::Format($(EnvPattern), 'NESTED_DIRECTORY'))).Groups[1].Value)</NESTED_DIRECTORY>
+        <DISABLED>$([System.Text.RegularExpressions.Regex]::Match($(EnvFileContent), $([System.String]::Format($(EnvPattern), 'DISABLED'))).Groups[1].Value)</DISABLED>
 
+        <DISABLED Condition="'$(DISABLED)' == ''">true</DISABLED>
         <STEAM_PATH Condition="'$(STEAM_PATH)' == ''">C:\Program Files (x86)\Steam</STEAM_PATH>
         <GAME_ASSEMBLY_NAME Condition="'$(GAME_ASSEMBLY_NAME)' == ''">Assembly-CSharp</GAME_ASSEMBLY_NAME>
 
@@ -74,6 +76,13 @@
         </PackageReference>
     </ItemGroup>
 
+    <Target Name="CleanPlugin" BeforeTargets="BeforeBuild" Condition="'$(Plugin_Name)' != ''">
+        <RemoveDir Directories="$(GAME_DIRECTORY)\BepInEx\plugins\$(PLUGIN_NAME)"/>
+    </Target>
+    
+    <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk"/>
+    <Import Project="Disabled.targets" Condition="'$(DISABLED)' == 'true'"/>
+    
     <Target Name="GenerateTemplatePluginInfo" BeforeTargets="BeforeCompile">
         <WriteLinesToFile
                 File="$(IntermediateOutputPath)GeneratedTemplatePluginInfo.cs"
@@ -101,7 +110,6 @@
         <ExtraDependencies Include="$(ProjectDir)THIRD PARTY NOTICES.md"/>
         <ExtraDependencies Include="$(ProjectDir)README.md"/>
     </ItemGroup>
-
 
     <Target Name="ILRepacker" AfterTargets="CopyFilesToOutputDirectory">
         <ItemGroup>
